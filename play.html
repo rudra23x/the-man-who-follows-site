@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blackwood • The Lost Tapes</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{overflow:hidden;user-select:none;touch-action:none;background:#091415;font-size:14px}
+canvas,dialog{position:fixed;inset:0;width:100%;height:100%;border:0;padding:0}
+header,#hud{position:fixed;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;text-shadow:0 2px 5px black}
+header{top:4%;z-index:2}#hud{bottom:4%;pointer-events:none}
+a{text-decoration:none}button{cursor:pointer;color:inherit;background:#101816bb;border:1px solid #faf5d655;padding:12px 17px;font:inherit}
+dialog{margin:0;max-width:none;max-height:none;background:linear-gradient(90deg,#061010f7,#081512b0 52%,#08151244),url(images/town.webp) center / cover;color:inherit;overflow:auto;touch-action:pan-y}
+dialog[open]{display:flex}
+article{margin:auto 7%;padding:100px 0 48px;max-width:520px}
+h1{font-size:clamp(52px,10vw,110px);margin-top:15px}
+p{max-width:44ch;font-size:17px}small{display:block;margin-top:20px;color:#ddd}
+#pause{visibility:hidden}
+body:has(dialog:not([open])) #pause{visibility:visible}
+#alert{color:#ffa08a;font-weight:bold}
+@media(max-width:650px){#hud{display:block;bottom:3%}header{top:2%}.wordmark{font-size:11px}p{font-size:15px}}
+@media(max-height:490px){article{padding:72px 0 24px}h1{font-size:42px}p{font-size:14px}}
+</style>
+<canvas aria-label="Blackwood town. Use WASD or arrow keys, or drag to move toward the amber markers."></canvas>
+<header><a class="wordmark" href="./#blackwood">← THE MAN WHO FOLLOWS</a><button id="pause">Pause Ⅱ</button></header>
+<div id="hud"><strong id="goal" aria-live="polite"></strong><span id="alert"></span></div>
+<dialog open aria-labelledby="title"><article>
+<div class="kicker">BLACKWOOD &nbsp; / &nbsp; SINGLE-PLAYER MINI-GAME</div>
+<h1 id="title">The Lost<br>Tapes</h1>
+<p id="story">Three recordings are hidden around Blackwood. Follow the amber markers, collect the tapes and return to your car. The first tape wakes the hunter.</p>
+<small id="help">Move with WASD, arrow keys or drag anywhere. You’re the white dot. Walk over a tape to collect it. Use buildings to break sight. Press Esc to pause.</small>
+<button class="button" id="start">Enter Blackwood →</button>
+</article></dialog>
+<script src="blackwood.js"></script>
+</html>
