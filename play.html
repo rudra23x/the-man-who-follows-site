@@ -1,35 +1,42 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Blackwood • The Lost Tapes</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Walk Cedar Lane · The Man Who Follows</title>
 <link rel="stylesheet" href="style.css">
 <style>
-body{overflow:hidden;user-select:none;touch-action:none;background:#091415;font-size:14px}
-canvas,dialog{position:fixed;inset:0;width:100%;height:100%;border:0;padding:0}
-header,#hud{position:fixed;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;text-shadow:0 2px 5px black}
-header{top:4%;z-index:2}#hud{bottom:4%;pointer-events:none}
-a{text-decoration:none}button{cursor:pointer;color:inherit;background:#101816bb;border:1px solid #faf5d655;padding:12px 17px;font:inherit}
-dialog{margin:0;max-width:none;max-height:none;background:linear-gradient(90deg,#061010f7,#081512b0 52%,#08151244),url(images/town.webp) center / cover;color:inherit;overflow:auto;touch-action:pan-y}
-dialog[open]{display:flex}
-article{margin:auto 7%;padding:100px 0 48px;max-width:520px}
-h1{font-size:clamp(52px,10vw,110px);margin-top:15px}
-p{max-width:44ch;font-size:17px}small{display:block;margin-top:20px;color:#ddd}
-#pause{visibility:hidden}
-body:has(dialog:not([open])) #pause{visibility:visible}
-#alert{color:#ffa08a;font-weight:bold}
-@media(max-width:650px){#hud{display:block;bottom:3%}header{top:2%}.wordmark{font-size:11px}p{font-size:15px}}
-@media(max-height:490px){article{padding:72px 0 24px}h1{font-size:42px}p{font-size:14px}}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:#0b1313 url(images/town.webp) center/cover;font-size:14px;user-select:none}
+canvas,#screen{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+header,footer{position:fixed;left:0;right:0;padding:24px 4%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-shadow:0 1px 5px #000;pointer-events:none;color:#fff}
+header{top:0;background:linear-gradient(#060c0dcc,transparent)}
+footer{bottom:0;background:linear-gradient(transparent,#060c0dee);font-size:13px}
+a,button{pointer-events:auto;cursor:pointer;color:inherit;font:inherit}
+button{background:#101816aa;border:1px solid #fff5;padding:10px 15px}
+a{text-decoration:none}
+#screen{display:flex;background:linear-gradient(90deg,#061010f5,#081512af 50%,#08151233);overflow:auto;touch-action:pan-y}
+article{margin:auto 7%;padding:85px 0 40px;max-width:470px}
+h1{font-size:clamp(55px,9vw,102px);margin-top:15px}
+p{max-width:42ch;font-size:17px}
+small{display:block;margin-top:16px;color:#ddd}
+#place{font:24px Georgia,serif}
+#stick{display:none;position:fixed;border-radius:50%;border:1px solid #fffa;background:#0003;width:80px;height:80px;pointer-events:none}
+#stick i{position:absolute;top:25px;left:25px;width:30px;height:30px;background:#fffb;border-radius:50%}
+[hidden]{display:none!important}
+@media(max-width:650px){.wordmark{font-size:10px}header,footer{padding:16px 4%}p{font-size:15px}footer{font-size:12px}#place{font-size:18px}button{padding:8px}}
 </style>
-<canvas aria-label="Blackwood town. Use WASD or arrow keys, or drag to move toward the amber markers."></canvas>
-<header><a class="wordmark" href="./#blackwood">← THE MAN WHO FOLLOWS</a><button id="pause">Pause Ⅱ</button></header>
-<div id="hud"><strong id="goal" aria-live="polite"></strong><span id="alert"></span></div>
-<dialog open aria-labelledby="title"><article>
-<div class="kicker">BLACKWOOD &nbsp; / &nbsp; SINGLE-PLAYER MINI-GAME</div>
-<h1 id="title">The Lost<br>Tapes</h1>
-<p id="story">Three recordings are hidden around Blackwood. Follow the amber markers, collect the tapes and return to your car. The first tape wakes the hunter.</p>
-<small id="help">Move with WASD, arrow keys or drag anywhere. You’re the white dot. Walk over a tape to collect it. Use buildings to break sight. Press Esc to pause.</small>
-<button class="button" id="start">Enter Blackwood →</button>
-</article></dialog>
-<script src="blackwood.js"></script>
+<canvas aria-label="First-person 3D view of Mercer Supply on Cedar Lane"></canvas>
+<div id="stick"><i></i></div>
+<footer hidden><span id="place">Cedar Lane</span><span id="hint"></span></footer>
+<div id="screen">
+<article>
+<div class="kicker">BLACKWOOD &nbsp; / &nbsp; MAP EXCERPT</div>
+<h1>Cedar Lane</h1>
+<p>Step inside Mercer Supply, wander the aisles and take the back door to the loading yard.</p>
+<small id="help">Walk with WASD or the arrow keys. Drag to look around or turn with Q and E. On touchscreens, slide on the left to walk and drag on the right to look.</small>
+<button class="button" id="enter" disabled>Loading the district…</button>
+<small id="note" role="status">A 3D excerpt of the Blackwood map with lighting and foliage adapted for the web.</small>
+</article></div>
+<header><a class="wordmark" href="./#blackwood">← THE MAN WHO FOLLOWS</a><div hidden><button id="reset">Back to street</button> <button id="pause">Pause</button></div></header>
+<script src="blackwood.js?v=cedar1"></script>
 </html>
