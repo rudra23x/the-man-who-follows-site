@@ -40,6 +40,7 @@ figcaption span, .capture-note { color: var(--muted); font-size: .85rem; }
 .update { margin-top: 26px; background: var(--panel); border-left: 2px solid var(--accent); padding: 24px; }
 .update h3 { margin-top: 8px; }
 .update a { display: inline-block; margin-top: 14px; color: var(--accent); }
+.update figure a { display: block; margin: 0; }
 footer { padding-block: 30px; }
 @media (max-width: 640px) {
   nav { align-items: flex-start; flex-direction: column; padding-block: 16px; }
